@@ -53,90 +53,436 @@
 <p>This Privacy Policy explains how <strong>PolyBuzz: Lowlit</strong> (“the App,” “we,” “us”) handles information when you use the iOS application. Bundle ID: <code>com.polybuzzlowlit.wugruv</code>.</p>
 <p>Contact: <strong><a href="mailto:PolyBuzzLowlit@gmail.com">PolyBuzzLowlit@gmail.com</a></strong></p>
 <h2>1. Who we are</h2>
-<p>PolyBuzz: Lowlit helps fans discover underground and independent live-music shows, mark Going or Interested, follow bands and venues, leave after-show photos and notes, and use in-app Flares for Boost, extra photo slots, and Stamp badges. We do not sell tickets inside the App.</p>
+<p>PolyBuzz: Lowlit helps fans discover underground and independent live-music shows, mark Going or Interested, follow bands and venues, leave after-show photos and notes, personalize Neon Chrome, use Immersion Mode rim light, and spend in-app <strong>Flares</strong> on Boost, extra photo slots, and Stamp badges. We do not sell tickets inside the App.</p>
 <h2>2. Information you provide or create in the App</h2>
 <p>Depending on how you use PolyBuzz: Lowlit, the App may process:</p>
 <ul>
+<li><strong>Health / safety acknowledgements</strong> — confirmation that you do not have photosensitive epilepsy (first-launch Photosensitivity warning)</li>
 <li><strong>Profile information</strong> — display name, home city tag, genre preferences, optional profile image</li>
-<li><strong>Show activity</strong> — RSVPs (Going / Interested), Night Plans, follows, claims, tips, afterglow notes, setlists, trail posts, reactions, and related preferences (including Neon Chrome and RSVP visibility)</li>
-<li><strong>Media you add</strong> — show photos, avatar images, and short Afterglow voice notes</li>
-<li><strong>Safety and moderation records</strong> — report tickets, hide actions, and blocked account identifiers you create through in-app controls</li>
-<li><strong>Session markers</strong> — whether you agreed to the Terms (EULA), completed taste setup, and whether your session is active or ended</li>
-<li><strong>Flares ledger</strong> — purchase credits and spends for Boost, extra photos, and Stamps</li>
+<li><strong>Show activity</strong> — RSVPs (Going / Interested / None), Night Plans pins and checklist completion, follows (bands, venues, users), claims, tips, afterglow notes, setlists, trail posts, 🔥 reactions, “I’m inside” check-ins, attended / Show Log entries, and preferences (Neon Chrome mode/style/color, Show RSVP to friends)</li>
+<li><strong>Media you add</strong> — show photos, avatar images, and short Afterglow voice notes (including recorded audio duration metadata)</li>
+<li><strong>Lighthouse companion</strong> — thread titles and message text you send in companion chats</li>
+<li><strong>Inbox items</strong> — in-app message rows related to claims, shows, and trail activity</li>
+<li><strong>Safety and moderation records</strong> — report tickets (target type/id, label, reason), hide actions, and blocked account identifiers</li>
+<li><strong>Session markers</strong> — Continue with Apple session active flag, EULA agreement (<code>agreedToTerms</code>), taste-setup completion, photosensitivity acknowledgement, and whether notification permission was already requested</li>
+<li><strong>Flares ledger</strong> — purchase credits (tied to Apple transaction identifiers to avoid double-credit) and spends for Boost, extra photos, and Stamps</li>
+<li><strong>Microphone level samples (processing only)</strong> — while Immersion Mode is on, the App reads ambient audio amplitude to drive the neon rim meter; these samples are used for live UI feedback and are not stored as lasting voice recordings for Immersion</li>
 </ul>
-<h2>3. Permissions</h2>
-<p>The App may request the following iOS permissions when you use the related feature. You can change permissions later in iOS Settings.</p>
+<h2>3. Complete feature paths (what you tap → what we process)</h2>
+<p>This section maps <strong>in-app screens and controls</strong> to the information involved. Paths use the actual English labels in the App.</p>
+<h3>3.1 First launch and entry</h3>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What happens / data</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cold start → <strong>Photosensitivity warning</strong> → check “I do not have photosensitive epilepsy…” → <strong>Continue</strong></td>
+<td>Saves <code>acknowledgedPhotosensitivityWarning</code>. People with photosensitive epilepsy must not use the App. <strong>Leave</strong> does not save acknowledgement and blocks further entry.</td>
+</tr>
+<tr>
+<td>Photosensitivity acknowledged → <strong>Entry</strong> → <strong>Continue with Apple</strong></td>
+<td>Starts / resumes your session (<code>sessionActive</code>, <code>sessionUserId</code>).</td>
+</tr>
+<tr>
+<td>Entry footer → <strong>Terms of Service</strong> / <strong>Privacy Policy</strong></td>
+<td>Opens the published legal pages in the system browser.</td>
+</tr>
+<tr>
+<td>After Continue → <strong>Community Rules (EULA)</strong> → <strong>Agree</strong></td>
+<td>Saves <code>agreedToTerms</code>. <strong>Exit</strong> ends the attempt to enter.</td>
+</tr>
+<tr>
+<td>EULA → <strong>Taste Setup</strong> → home city + up to 8 genres → <strong>Continue</strong></td>
+<td>Saves <code>homeCity</code> and <code>genres</code>. City is required.</td>
+</tr>
+<tr>
+<td>Taste Setup → <strong>Tonight</strong> (Home)</td>
+<td>First Home appear may request <strong>Notifications</strong> permission.</td>
+</tr>
+</tbody></table>
+<h3>3.2 Tonight, discovery, and show detail</h3>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What happens / data</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tab <strong>Tonight</strong> → date / genre filters, Promoted rail, show cards</td>
+<td>Uses your home city / genre preferences to present bills; Promoted rail reflects Boosted shows.</td>
+</tr>
+<tr>
+<td>Tonight → show card / Promoted card → <strong>Show Detail</strong></td>
+<td>Loads <code>showId</code> detail (title, lineup, venue, phase).</td>
+</tr>
+<tr>
+<td>Show Detail → <strong>Going</strong> / <strong>Interested</strong> / clear</td>
+<td>Saves RSVP state for that <code>showId</code>.</td>
+</tr>
+<tr>
+<td>Show Detail → <strong>Friends Going</strong></td>
+<td>Shows friends who marked Going when mutual visibility settings allow.</td>
+</tr>
+<tr>
+<td>Show Detail → <strong>Add to Night Plans</strong></td>
+<td>Pins <code>showId</code> into Night Plans (max 5).</td>
+</tr>
+<tr>
+<td>Show Detail → <strong>Tickets</strong></td>
+<td>Opens an external ticket URL in the system browser (we do not process card payments for tickets).</td>
+</tr>
+<tr>
+<td>Show Detail → <strong>Add to Calendar</strong></td>
+<td>Requests <strong>Calendars</strong> permission if needed; writes the show time you chose to remember.</td>
+</tr>
+<tr>
+<td>Show Detail (During) → <strong>I’m inside</strong></td>
+<td>Saves a one-time check-in for that bill.</td>
+</tr>
+<tr>
+<td>Show Detail (During) → <strong>Immersion Mode</strong></td>
+<td>Starts Immersion (see §3.8); may request <strong>Microphone</strong>.</td>
+</tr>
+<tr>
+<td>Show Detail (After) → <strong>Leave afterglow</strong> → <strong>After Show</strong></td>
+<td>Opens afterglow composer for <code>showId</code>.</td>
+</tr>
+<tr>
+<td>Show Detail → <strong>Report</strong> → Report/Block flow</td>
+<td>Creates a moderation ticket; may open mail to <strong><a href="mailto:PolyBuzzLowlit@gmail.com">PolyBuzzLowlit@gmail.com</a></strong>.</td>
+</tr>
+<tr>
+<td>Show Detail → <strong>Boost</strong> (managers) → Boost options → confirm</td>
+<td>Spends Flares; sets <code>boostUntil</code> for Promoted placement.</td>
+</tr>
+</tbody></table>
+<h3>3.3 After Show, media, and Stamp</h3>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What happens / data</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>After Show</strong> → <strong>I was there</strong></td>
+<td>Marks attendance / Show Log eligibility for <code>showId</code>.</td>
+</tr>
+<tr>
+<td>After Show → <strong>Photo Library</strong></td>
+<td>Requests <strong>Photo Library</strong>; stores selected image file(s) for the bill / trail.</td>
+</tr>
+<tr>
+<td>After Show → <strong>Take Photo</strong></td>
+<td>Requests <strong>Camera</strong>; stores captured image file(s). Extra slots beyond the free allowance spend <strong>1 Flare</strong> each.</td>
+</tr>
+<tr>
+<td>After Show → <strong>Voice Note</strong> → Record / Stop / Save</td>
+<td>Requests <strong>Microphone</strong>; stores a short voice file + duration on the afterglow.</td>
+</tr>
+<tr>
+<td>After Show → note field → Save</td>
+<td>Stores text afterglow note (filtered for objectionable content).</td>
+</tr>
+<tr>
+<td>After Show → setlist editor (managers) → Save</td>
+<td>Stores setlist lines for the bill.</td>
+</tr>
+<tr>
+<td>After Show → <strong>Stamp · 3 Flares</strong> → confirm</td>
+<td>Spends 3 Flares; adds Stamp badge on Me / trail for that show.</td>
+</tr>
+<tr>
+<td>After Show → <strong>Report this bill</strong></td>
+<td>Report/Block path for the show / content.</td>
+</tr>
+</tbody></table>
+<p>Photos you capture or pick <strong>may depict a face</strong>. See <strong>§5 Facial data</strong>.</p>
+<h3>3.4 My Trail, Camp, and profiles</h3>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What happens / data</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tab <strong>My Trail</strong> → same-bill clusters → 🔥</td>
+<td>Toggles reaction on a footprint <code>postId</code>.</td>
+</tr>
+<tr>
+<td>My Trail → swipe <strong>Hide</strong></td>
+<td>Adds footprint to hidden list (removed from your feed view).</td>
+</tr>
+<tr>
+<td>My Trail → long-press / Report control → <strong>Report</strong> / <strong>Block</strong></td>
+<td>Report ticket and/or block author id; blocked authors’ content is filtered from your view.</td>
+</tr>
+<tr>
+<td>Tab <strong>Camp</strong> → band / venue browse, genre chips, tips</td>
+<td>Uses follows and tip votes; tip cards may be hidden.</td>
+</tr>
+<tr>
+<td>Camp / Band / Venue → <strong>Follow</strong></td>
+<td>Saves followed band or venue name/id.</td>
+</tr>
+<tr>
+<td>Band / Venue → upcoming row → Show Detail</td>
+<td>Navigation only with <code>showId</code>.</td>
+</tr>
+<tr>
+<td>Band / Venue → <strong>Similar</strong> → Discover</td>
+<td>Presents related acts from scene graph data.</td>
+</tr>
+<tr>
+<td>Band / Venue → <strong>Claim</strong> (if unclaimed) → Claim form</td>
+<td>See §3.5.</td>
+</tr>
+</tbody></table>
+<h3>3.5 Claim, Post Show, Tip Show, Inbox</h3>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What happens / data</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Claim</strong> → type, target name, proof URL, note → Submit</td>
+<td>Stores a claim record; status may appear in <strong>Inbox</strong>.</td>
+</tr>
+<tr>
+<td><strong>Post Show</strong> (managers) → headliner, city, show type, time, venue, lineup, genres, age, optional ticket URL / poster → Publish</td>
+<td>Creates a user-authored show in your catalog.</td>
+</tr>
+<tr>
+<td><strong>Tip Show</strong> → lite show fields → Submit</td>
+<td>Stores an unverified tip (rate-limited).</td>
+</tr>
+<tr>
+<td>Me / tabs → <strong>Inbox</strong> → row</td>
+<td>Opens Claim status, Show Detail, or Trail based on the inbox action payload.</td>
+</tr>
+</tbody></table>
+<h3>3.6 Lighthouse companion</h3>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What happens / data</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tab <strong>Lighthouse</strong> → thread list / <strong>New thread</strong></td>
+<td>Creates or opens a companion thread.</td>
+</tr>
+<tr>
+<td>Lighthouse → composer → Send</td>
+<td>Stores your message text and companion reply in the thread history.</td>
+</tr>
+<tr>
+<td>Lighthouse → <strong>Report</strong></td>
+<td>Report path for companion content.</td>
+</tr>
+</tbody></table>
+<p>The App does <strong>not</strong> send your Lighthouse prompts, photos, or voice notes to a third-party AI API (see §6).</p>
+<h3>3.7 Me, Night Plans, Show Log, Settings, Store</h3>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What happens / data</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tab <strong>Me</strong> → avatar → Take Photo / Choose from Library</td>
+<td><strong>Camera</strong> or <strong>Photo Library</strong>; stores <code>avatarFile</code>.</td>
+</tr>
+<tr>
+<td>Me → display name edit</td>
+<td>Updates <code>displayName</code>.</td>
+</tr>
+<tr>
+<td>Me → <strong>Night Plans</strong> rows / checklist</td>
+<td>Reads/writes pinned <code>showId</code>s and done flags.</td>
+</tr>
+<tr>
+<td>Me → <strong>Show Log</strong></td>
+<td>Lists attended shows, Stamp badges, note snippets.</td>
+</tr>
+<tr>
+<td>Me → Flares balance / <strong>Get Flares</strong></td>
+<td>Opens Store (see §3.9).</td>
+</tr>
+<tr>
+<td>Me → <strong>Settings</strong> → <strong>Neon Chrome</strong> → Animated/Fixed, style, swatch → Save</td>
+<td>Saves Neon Chrome preferences applied app-wide.</td>
+</tr>
+<tr>
+<td>Settings → <strong>Show RSVP to friends</strong> toggle</td>
+<td>Saves <code>showRsvpToFriends</code>.</td>
+</tr>
+<tr>
+<td>Settings → <strong>Terms of Service</strong> / <strong>Privacy Policy</strong> / <strong>User Support</strong></td>
+<td>Opens published pages in the system browser.</td>
+</tr>
+<tr>
+<td>Settings → <strong>Safety</strong> → Email Support</td>
+<td>Opens <code>mailto:PolyBuzzLowlit@gmail.com</code>.</td>
+</tr>
+<tr>
+<td>Settings → <strong>Safety</strong> → <strong>Report inappropriate activity</strong></td>
+<td>Report flow for general activity.</td>
+</tr>
+<tr>
+<td>Settings → <strong>Safety</strong> → blocked people</td>
+<td>Lists / manages <code>blockedUserIds</code>.</td>
+</tr>
+<tr>
+<td>Settings → <strong>End Session</strong></td>
+<td>Sets session inactive; returns to Entry; <strong>keeps</strong> your content.</td>
+</tr>
+<tr>
+<td>Settings → <strong>Delete All Data</strong> → confirm</td>
+<td>Permanently wipes user-owned data listed in §9 (including photosensitivity acknowledgement reset).</td>
+</tr>
+</tbody></table>
+<h3>3.8 Immersion Mode and Call meter</h3>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What happens / data</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Show Detail / Immersion chrome → enable Immersion</td>
+<td>Requests <strong>Microphone</strong> if needed; starts live amplitude → rim glow (Stage 1).</td>
+</tr>
+<tr>
+<td>Immersion <strong>Call</strong> meter → tap → Stage 2 warning → <strong>Enter Stage 2</strong></td>
+<td>May show intense cheer-light warning; optional “do not ask again” saves <code>skipCheerStage2Warning</code>. Stage 2 increases brightness.</td>
+</tr>
+<tr>
+<td>Immersion → turn off / leave</td>
+<td>Stops microphone capture for Immersion; no lasting Immersion audio file is kept.</td>
+</tr>
+</tbody></table>
+<h3>3.9 Flares purchases and spends</h3>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What happens / data</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Get Flares</strong> → tier row (Wick → Proscenium) → confirm Buy</td>
+<td>Apple StoreKit processes payment; App credits Flares using Apple transaction id.</td>
+</tr>
+<tr>
+<td>Insufficient Flares prompt → <strong>Get Flares</strong></td>
+<td>Navigation with needed-amount hint only.</td>
+</tr>
+<tr>
+<td>Boost / Stamp / extra photo confirms</td>
+<td>Debits Flares in the ledger with a reason string.</td>
+</tr>
+</tbody></table>
+<p>We do not receive or store your full payment card number. There is <strong>no Restore Purchases</strong> control.</p>
+<h2>4. Permissions</h2>
+<p>The App may request the following iOS permissions <strong>when you use the related control</strong> above. You can change permissions later in iOS Settings. The App does <strong>not</strong> include Settings toggles that re-request permissions.</p>
 <table>
 <thead>
 <tr>
 <th>Permission</th>
-<th>Why we ask</th>
+<th>Feature path (when requested)</th>
 </tr>
 </thead>
 <tbody><tr>
 <td><strong>Camera</strong></td>
-<td>Capture live show photos and update your profile image</td>
+<td>After Show → Take Photo; Me → avatar → Take Photo</td>
 </tr>
 <tr>
 <td><strong>Photo Library</strong></td>
-<td>Upload show photos and choose a profile image</td>
+<td>After Show → Photo Library; Me → avatar → Choose from Library</td>
 </tr>
 <tr>
 <td><strong>Microphone</strong></td>
-<td>Record short Afterglow voice notes, and power Immersion Mode so the screen rim can respond to room sound</td>
+<td>After Show → Voice Note → Record; Immersion Mode enable / Stage transitions</td>
 </tr>
 <tr>
 <td><strong>Calendars</strong></td>
-<td>Save show times you choose to remember</td>
+<td>Show Detail → Add to Calendar</td>
 </tr>
 <tr>
 <td><strong>Notifications</strong></td>
-<td>PolyBuzz: Lowlit sends notifications related to the features you use in the App, according to how the App works. You can turn them off at any time in iOS Settings. The App requests notification permission when you first reach Tonight (Home).</td>
+<td>First appear of <strong>Tonight</strong> (Home). PolyBuzz: Lowlit sends notifications related to the features you use in the App, according to how the App works. You can turn them off at any time in iOS Settings.</td>
 </tr>
 </tbody></table>
 <p>We do not use App Tracking Transparency (ATT) tracking permission in this App.</p>
-<h2>4. Facial data</h2>
-<h3>4.1 What we collect</h3>
+<h2>5. Facial data</h2>
+<h3>5.1 What we collect</h3>
 <p>PolyBuzz: Lowlit does <strong>not</strong> collect biometric faceprints, face geometry templates, or facial recognition identifiers.</p>
-<p>You may optionally capture or select <strong>photos that may depict a face</strong> (for example, a profile image or an after-show photo that includes people).</p>
-<h3>4.2 Planned use</h3>
+<p>You may optionally capture or select <strong>photos that may depict a face</strong> (for example, a profile image via Me → avatar, or an after-show photo via After Show → Take Photo / Photo Library).</p>
+<h3>5.2 Planned use</h3>
 <p>Photos that may depict a face are used only to:</p>
 <ul>
-<li>display your profile image inside the App</li>
-<li>display afterglow / trail photos you attach to shows you attended</li>
-<li>support moderation when you or another user report content</li>
+<li>display your profile image inside the App (Me and trail attribution)</li>
+<li>display afterglow / trail photos you attach to shows you attended (After Show, My Trail, Show Detail afterglow teaser)</li>
+<li>support moderation when you or another user report content (Report / Safety flows)</li>
 </ul>
-<h3>4.3 Sharing and disclosure</h3>
-<p>We do not sell facial data. Photos you add may be visible to other users of the App according to the features you use (for example, trail afterglow content). Report flows may include a content snippet or ticket identifier when you choose to email support.</p>
-<h3>4.4 Where stored and retention</h3>
-<p>Photos and related media are stored as part of your PolyBuzz: Lowlit content associated with your use of the App. They are retained until you remove them in the App or use <strong>Delete All Data</strong> in Settings, which permanently removes your profile, RSVPs, follows, photos, notes, voice notes, Night Plans, moderation-related records you created, and your Flares balance (unspent Flares are voided).</p>
-<h3>4.5 Scope of this chapter</h3>
+<h3>5.3 Sharing and disclosure</h3>
+<p>We do not sell facial data. Photos you add may be visible to other users of the App according to the features you use (for example, trail afterglow content). Report flows may include a content snippet or ticket identifier when you choose to email support at <strong><a href="mailto:PolyBuzzLowlit@gmail.com">PolyBuzzLowlit@gmail.com</a></strong>.</p>
+<h3>5.4 Where stored and retention</h3>
+<p>Photos and related media are stored as part of your PolyBuzz: Lowlit content associated with your use of the App. They are retained until you remove them in the App or use <strong>Settings → Delete All Data</strong>, which permanently removes your profile, RSVPs, follows, photos, notes, voice notes, Night Plans, moderation-related records you created, Neon Chrome preferences, photosensitivity acknowledgement, Immersion warning preference, and your Flares balance (unspent Flares are voided).</p>
+<h3>5.5 Scope of this chapter</h3>
 <p>This chapter is the explanation of collection, use, disclosure, sharing, and retention of facial data for Guideline 2.1 / 5.1.1 review.</p>
-<h2>5. Third-party artificial intelligence</h2>
-<p>PolyBuzz: Lowlit’s Lighthouse companion provides in-app guidance related to shows and afterglow rituals. The App <strong>does not send</strong> your photos, voice notes, profile image, or free-text prompts to a third-party artificial intelligence API for generation or analysis.</p>
-<h2>6. Purchases (Flares)</h2>
-<p>Flares are an in-app consumable currency sold through Apple’s StoreKit / In-App Purchase. Payment is processed by Apple. We do not receive or store your full payment card number. Purchase confirmation is used to credit Flares to your balance in the App. There is no Restore Purchases control; unspent Flares are voided if you use Delete All Data.</p>
-<h2>7. User-generated content and safety tools</h2>
-<p>PolyBuzz: Lowlit includes community-style content (trail afterglows, tips, claims, and similar). We provide:</p>
+<h2>6. Third-party artificial intelligence</h2>
+<p>PolyBuzz: Lowlit’s Lighthouse companion provides in-app guidance related to shows and afterglow rituals (Tab <strong>Lighthouse</strong> → thread → Send). The App <strong>does not send</strong> your photos, voice notes, profile image, or free-text prompts to a third-party artificial intelligence API for generation or analysis.</p>
+<h2>7. Purchases (Flares)</h2>
+<p>Flares are an in-app consumable currency sold through Apple’s StoreKit / In-App Purchase on <strong>Get Flares</strong>. Payment is processed by Apple. We do not receive or store your full payment card number. Purchase confirmation is used to credit Flares to your balance. Spend paths: Boost (Show Detail → Boost), Stamp (After Show → Stamp), extra photo slots (After Show photo add). There is no Restore Purchases control; unspent Flares are voided if you use Delete All Data.</p>
+<h2>8. User-generated content and safety tools</h2>
+<p>PolyBuzz: Lowlit includes community-style content (trail afterglows, tips, claims, posts, and similar). Pack B controls:</p>
 <ul>
-<li>content filtering before publish (including normalization and blocklist checks)</li>
-<li>Report and Block controls (including long-press / detail actions)</li>
-<li>swipe Hide on trail rows</li>
-<li>a Safety screen with support email and “Report inappropriate activity”</li>
+<li><strong>Filter</strong> — blocklist + light normalization before publish (After Show notes, tips, posts, Lighthouse text as applicable)</li>
+<li><strong>Report</strong> — Show Detail Report; After Show Report; My Trail report control / long-press; Lighthouse Report; Safety → Report inappropriate activity</li>
+<li><strong>Block</strong> — long-press / Report-Block screens; managed under Settings → Safety</li>
+<li><strong>Hide</strong> — My Trail swipe Hide</li>
+<li><strong>Contact</strong> — Settings → Safety → Email Support (<code>mailto:PolyBuzzLowlit@gmail.com</code>)</li>
 </ul>
-<p>Reports create a moderation ticket and can open your mail client so you can send details to <strong><a href="mailto:PolyBuzzLowlit@gmail.com">PolyBuzzLowlit@gmail.com</a></strong>. We aim to act on reports within <strong>24 hours</strong>, including removing objectionable content and ejecting offending accounts from your experience.</p>
-<h2>8. Delete All Data and End Session</h2>
-<ul>
-<li><strong>End Session</strong> returns you to the entry screen. Your content remains available when you continue again.</li>
-<li><strong>Delete All Data</strong> permanently removes user-owned content described in Section 2 and Section 4.4. Bundled catalog / seed presentation assets shipped with the App binary are not user-owned data.</li>
-</ul>
-<h2>9. Children’s privacy</h2>
+<p>Reports create a moderation ticket and can open your mail client. We aim to act on reports within <strong>24 hours</strong>, including removing objectionable content and ejecting offending accounts from your experience.</p>
+<h2>9. Delete All Data and End Session</h2>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Path</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>End Session</strong></td>
+<td>Settings → End Session</td>
+<td>Returns to Entry; content remains for when you Continue with Apple again.</td>
+</tr>
+<tr>
+<td><strong>Delete All Data</strong></td>
+<td>Settings → Delete All Data → confirm</td>
+<td>Permanently removes user-owned content in §2 and §5.4, including media files and session/acknowledgement flags. Bundled catalog / seed presentation assets shipped with the App binary are not user-owned data.</td>
+</tr>
+</tbody></table>
+<h2>10. Children’s privacy</h2>
 <p>PolyBuzz: Lowlit is intended for users <strong>18 years of age or older</strong>. We do not knowingly collect personal information from children under 13. If you believe a child has provided information, contact us and we will take appropriate steps.</p>
-<h2>10. Sale of personal data</h2>
+<h2>11. Sale of personal data</h2>
 <p>We do not sell your personal information.</p>
-<h2>11. Changes</h2>
+<h2>12. Changes</h2>
 <p>We may update this Privacy Policy. The “Last updated” date at the top will change when we do. Continued use of the App after an update means you acknowledge the revised policy.</p>
-<h2>12. Contact</h2>
+<h2>13. Contact</h2>
 <p>Questions about privacy: <strong><a href="mailto:PolyBuzzLowlit@gmail.com">PolyBuzzLowlit@gmail.com</a></strong></p>
 </article>
   <footer>© 2026 PolyBuzz: Lowlit · PolyBuzzLowlit@gmail.com</footer>
