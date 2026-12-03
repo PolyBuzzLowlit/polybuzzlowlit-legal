@@ -5,41 +5,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>User Support · PolyBuzz: Lowlit</title>
 <style>
-  :root { color-scheme: dark; }
+  :root {
+    color-scheme: dark;
+    --neon: #00E5FF;
+  }
   * { box-sizing: border-box; }
   body {
     margin: 0; font-family: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
-    background: radial-gradient(1200px 600px at 10% -10%, #1a2210 0%, #0b0b0c 45%);
-    color: #f2f4f8; line-height: 1.65;
+    background: radial-gradient(1200px 600px at 10% -10%, #101820 0%, #0b0b0c 45%);
+    color: var(--neon); line-height: 1.65;
   }
   header {
     position: sticky; top: 0; z-index: 2;
     backdrop-filter: blur(12px);
     background: rgba(11,11,12,.88);
-    border-bottom: 1px solid rgba(198,242,74,.18);
+    border-bottom: 1px solid var(--neon);
     padding: 14px 20px;
   }
-  .brand { font-weight: 700; letter-spacing: .04em; color: #c6f24a; font-size: 15px; }
+  .brand {
+    font-weight: 700; letter-spacing: .04em; color: var(--neon); font-size: 15px;
+    text-shadow: 0 0 16px var(--neon);
+  }
   nav { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-top: 10px; }
-  nav a { color: #9aa3b2; text-decoration: none; font-size: 13px; }
-  nav a.active, nav a:hover { color: #c6f24a; }
+  nav a { color: var(--neon); opacity: 0.7; text-decoration: none; font-size: 13px; }
+  nav a.active, nav a:hover { color: var(--neon); opacity: 1; text-shadow: 0 0 12px var(--neon); }
   main {
     max-width: 760px; margin: 28px auto; padding: 0 20px 64px;
   }
   article {
-    background: #141416; border: 1px solid rgba(255,255,255,.08);
+    background: #141416; border: 1px solid var(--neon);
     border-radius: 14px; padding: 28px 24px;
-    box-shadow: 0 0 0 1px rgba(198,242,74,.04), 0 24px 60px rgba(0,0,0,.35);
+    box-shadow: 0 0 0 1px var(--neon), 0 24px 60px rgba(0,0,0,.35);
+    color: var(--neon);
   }
-  h1,h2,h3 { line-height: 1.25; color: #f2f4f8; }
-  h1 { font-size: 1.7rem; margin-top: 0; color: #c6f24a; }
-  h2 { font-size: 1.2rem; margin-top: 1.6em; border-top: 1px solid rgba(255,255,255,.06); padding-top: 1em; }
-  a { color: #c6f24a; }
+  h1,h2,h3,p,li,td,th,strong { color: var(--neon); }
+  h1,h2,h3 { line-height: 1.25; }
+  h1 { font-size: 1.7rem; margin-top: 0; text-shadow: 0 0 18px var(--neon); }
+  h2 { font-size: 1.2rem; margin-top: 1.6em; border-top: 1px solid rgba(255,255,255,.08); padding-top: 1em; }
+  a { color: var(--neon); }
   table { width: 100%; border-collapse: collapse; margin: 1em 0; font-size: .95rem; }
-  th, td { border: 1px solid rgba(255,255,255,.1); padding: 8px 10px; text-align: left; vertical-align: top; }
-  th { background: rgba(198,242,74,.08); }
-  code { font-size: .9em; color: #c6f24a; }
-  footer { margin-top: 28px; color: #9aa3b2; font-size: 13px; text-align: center; }
+  th, td { border: 1px solid rgba(255,255,255,.12); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: rgba(0,0,0,.28); }
+  code { font-size: .9em; color: var(--neon); }
+  footer { margin-top: 28px; color: var(--neon); opacity: 0.72; font-size: 13px; text-align: center; }
+  @media (prefers-reduced-motion: reduce) {
+    .brand, h1, nav a.active { text-shadow: none; }
+  }
 </style>
 </head>
 <body>
@@ -85,5 +96,25 @@
 </article>
   <footer>© 2026 PolyBuzz: Lowlit · PolyBuzzLowlit@gmail.com</footer>
 </main>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function setNeon(css) {
+    root.style.setProperty("--neon", css);
+  }
+  if (reduce) {
+    setNeon("#00E5FF");
+    return;
+  }
+  function frame(ts) {
+    var hue = ((ts / 4500) % 1) * 360;
+    setNeon("hsl(" + hue.toFixed(1) + " 100% 58%)");
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
