@@ -60,11 +60,25 @@
 </header>
 <main>
   <article><h1>Privacy Policy</h1>
-<p><strong>Last updated:</strong> December 2, 2026</p>
+<p><strong>Last updated:</strong> December 15, 2026</p>
 <p>This Privacy Policy explains how <strong>PolyBuzz: Lowlit</strong> (“the App,” “we,” “us”) handles information when you use the iOS application. Bundle ID: <code>com.polybuzzlowlit.wugruv</code>.</p>
 <p>Contact: <strong><a href="mailto:PolyBuzzLowlit@gmail.com">PolyBuzzLowlit@gmail.com</a></strong></p>
 <h2>1. Who we are</h2>
-<p>PolyBuzz: Lowlit helps fans discover underground and independent live-music shows, mark Going or Interested, follow bands and venues, leave after-show photos and notes, personalize Neon Chrome, use Immersion Mode rim light, and spend in-app <strong>Flares</strong> on Boost, extra photo slots, and Stamp badges. We do not sell tickets inside the App.</p>
+<h3>1.1 Who this App is for</h3>
+<p>PolyBuzz: Lowlit is for adults <strong>18 years of age or older</strong> who follow underground and independent live music. The people it is built for go to punk, DIY, noise, hardcore, experimental, and electronic bills in basements, warehouses, bar stages, and small rooms, then want a place to keep the night after the set ends.</p>
+<p>The App helps that audience find tonight&#39;s bills, mark <strong>Going</strong> or <strong>Interested</strong>, follow bands and venues, leave afterglow photos and notes, personalize <strong>Neon Chrome</strong>, use <strong>Immersion Mode</strong> rim light, and spend in-app <strong>Flares</strong> on Boost, Stamp badges, Trail pins, Neon packs, and extra photo slots. We do not sell tickets inside the App.</p>
+<h3>1.2 How you use the App</h3>
+<p>A new person moves through PolyBuzz: Lowlit in this order. The names below are the labels on screen.</p>
+<ol>
+<li><strong>Photosensitivity warning.</strong> Read the warning, check “I do not have photosensitive epilepsy…”, and tap <strong>Continue</strong>. <strong>Leave</strong> does not enter the App. People with photosensitive epilepsy must not use the App.</li>
+<li><strong>Entry.</strong> Tap <strong>Sign In</strong> (email and password for an account you already created), <strong>Create Account</strong> (display name, email, and password), or <strong>Continue as Guest</strong>. Guest browsing leaves RSVP, afterglow, Flares, and similar actions locked until you Sign In or Create Account. Footer links <strong>Terms of Service</strong> and <strong>Privacy Policy</strong> open inside the App.</li>
+<li><strong>Community Rules.</strong> If you have not agreed yet, read the rules and tap <strong>Agree</strong>. <strong>Exit</strong> returns you to Entry without finishing setup. <strong>Read the full Terms of Service</strong> opens Terms inside the App.</li>
+<li><strong>Taste Setup.</strong> Choose a <strong>Home city</strong> (required) and up to 8 <strong>Genres</strong>, then tap <strong>Continue</strong>.</li>
+<li><strong>Tonight.</strong> This is Home. The first time Tonight appears, the App may ask for Notifications. The five tabs are <strong>Tonight</strong>, <strong>My Trail</strong>, <strong>Camp</strong>, <strong>Lighthouse</strong>, and <strong>Me</strong>.</li>
+<li><strong>A show night.</strong> On Tonight, filter by date or genre and open a show. Mark <strong>Going</strong> or <strong>Interested</strong>, or tap <strong>Add to Night Plans</strong> (up to five shows). During the bill, <strong>I’m inside</strong> checks you in, and <strong>Immersion Mode</strong> uses the microphone to light the screen rim. After the bill, <strong>Leave afterglow</strong> opens <strong>After Show</strong> for a photo, a note, a voice memo, and an optional <strong>Stamp</strong>.</li>
+<li><strong>After the room.</strong> <strong>My Trail</strong> shows footprints from the same bill. Swipe a row to <strong>Hide</strong> it, or pin your own footprint. <strong>Camp</strong> is where you follow bands and venues. <strong>Lighthouse</strong> keeps companion threads for bills you care about. <strong>Me</strong> holds Night Plans, Show Log, your Flares balance, and <strong>Get Flares</strong>. <strong>Settings</strong> holds Neon Chrome, Safety, Terms of Service, Privacy Policy, User Support, <strong>End Session</strong>, and <strong>Delete All Data</strong>.</li>
+</ol>
+<p>Section 3 lists the same routes again, with the information each tap processes.</p>
 <h2>2. Information you provide or create in the App</h2>
 <p>Depending on how you use PolyBuzz: Lowlit, the App may process:</p>
 <ul>
@@ -75,8 +89,8 @@
 <li><strong>Lighthouse companion</strong> — thread titles and message text you send in companion chats</li>
 <li><strong>Inbox items</strong> — in-app message rows related to claims, shows, and trail activity</li>
 <li><strong>Safety and moderation records</strong> — report tickets (target type/id, label, reason), hide actions, and blocked account identifiers</li>
-<li><strong>Session markers</strong> — Continue with Apple session active flag, EULA agreement (<code>agreedToTerms</code>), taste-setup completion, photosensitivity acknowledgement, and whether notification permission was already requested</li>
-<li><strong>Flares ledger</strong> — purchase credits (tied to Apple transaction identifiers to avoid double-credit) and spends for Boost, extra photos, and Stamps</li>
+<li><strong>Session markers</strong> — Sign In, Create Account, or Continue as Guest session (<code>sessionActive</code>, <code>sessionUserId</code>, guest flag), EULA agreement (<code>agreedToTerms</code>), taste-setup completion, photosensitivity acknowledgement, and whether notification permission was already requested</li>
+<li><strong>Flares ledger</strong> — purchase credits (tied to Apple transaction identifiers to avoid double-credit) and spends for Boost, Stamps, Trail pins, Neon packs, and extra photos</li>
 <li><strong>Microphone level samples (processing only)</strong> — while Immersion Mode is on, the App reads ambient audio amplitude to drive the neon rim meter; these samples are used for live UI feedback and are not stored as lasting voice recordings for Immersion</li>
 </ul>
 <h2>3. Complete feature paths (what you tap → what we process)</h2>
@@ -94,16 +108,24 @@
 <td>Saves <code>acknowledgedPhotosensitivityWarning</code>. People with photosensitive epilepsy must not use the App. <strong>Leave</strong> does not save acknowledgement and blocks further entry.</td>
 </tr>
 <tr>
-<td>Photosensitivity acknowledged → <strong>Entry</strong> → <strong>Continue with Apple</strong></td>
-<td>Starts / resumes your session (<code>sessionActive</code>, <code>sessionUserId</code>).</td>
+<td>Photosensitivity acknowledged → <strong>Entry</strong> → <strong>Sign In</strong></td>
+<td>Email and password. Starts or resumes your account session (<code>sessionActive</code>, <code>sessionUserId</code>).</td>
+</tr>
+<tr>
+<td>Entry → <strong>Create Account</strong></td>
+<td>Display name, email, and password. Creates the account and starts the session.</td>
+</tr>
+<tr>
+<td>Entry → <strong>Continue as Guest</strong></td>
+<td>Starts a guest session. RSVP, afterglow, Flares, and similar actions stay locked until you Sign In or Create Account.</td>
 </tr>
 <tr>
 <td>Entry footer → <strong>Terms of Service</strong> / <strong>Privacy Policy</strong></td>
-<td>Opens the published legal pages in the system browser.</td>
+<td>Opens the published legal pages inside the App.</td>
 </tr>
 <tr>
-<td>After Continue → <strong>Community Rules (EULA)</strong> → <strong>Agree</strong></td>
-<td>Saves <code>agreedToTerms</code>. <strong>Exit</strong> ends the attempt to enter.</td>
+<td>After Sign In, Create Account, or Continue as Guest → <strong>Community Rules</strong> → <strong>Agree</strong></td>
+<td>Shown when you have not agreed yet. Saves <code>agreedToTerms</code>. <strong>Exit</strong> returns to Entry. <strong>Read the full Terms of Service</strong> opens Terms inside the App.</td>
 </tr>
 <tr>
 <td>EULA → <strong>Taste Setup</strong> → home city + up to 8 genres → <strong>Continue</strong></td>
@@ -208,6 +230,14 @@
 <td>Spends 3 Flares; adds Stamp badge on Me / trail for that show.</td>
 </tr>
 <tr>
+<td>My Trail / Afterglow detail → <strong>Pin afterglow · 4 Flares</strong> → confirm</td>
+<td>Spends 4 Flares; pins your footprint to the top of My Trail for 48 hours.</td>
+</tr>
+<tr>
+<td>Neon Chrome → unlock <strong>Marquee Flicker</strong> / <strong>Afterglow Drift</strong> · 5 Flares</td>
+<td>Spends 5 Flares once per pack; unlock is permanent on device.</td>
+</tr>
+<tr>
 <td>After Show → <strong>Report this bill</strong></td>
 <td>Report/Block path for the show / content.</td>
 </tr>
@@ -224,6 +254,10 @@
 <tbody><tr>
 <td>Tab <strong>My Trail</strong> → same-bill clusters → 🔥</td>
 <td>Toggles reaction on a footprint <code>postId</code>.</td>
+</tr>
+<tr>
+<td>My Trail → swipe <strong>Pin</strong> / <strong>Unpin</strong> (own footprints)</td>
+<td>Pin spends Flares (see §3.3); unpin clears local pin expiry.</td>
 </tr>
 <tr>
 <td>My Trail → swipe <strong>Hide</strong></td>
@@ -339,7 +373,7 @@
 </tr>
 <tr>
 <td>Settings → <strong>Terms of Service</strong> / <strong>Privacy Policy</strong> / <strong>User Support</strong></td>
-<td>Opens published pages in the system browser.</td>
+<td>Opens the published pages inside the App.</td>
 </tr>
 <tr>
 <td>Settings → <strong>Safety</strong> → Email Support</td>
@@ -400,7 +434,7 @@
 <td>Navigation with needed-amount hint only.</td>
 </tr>
 <tr>
-<td>Boost / Stamp / extra photo confirms</td>
+<td>Boost / Stamp / Trail pin / Neon pack / extra photo confirms</td>
 <td>Debits Flares in the ledger with a reason string.</td>
 </tr>
 </tbody></table>
@@ -435,7 +469,6 @@
 <td>First appear of <strong>Tonight</strong> (Home). PolyBuzz: Lowlit sends notifications related to the features you use in the App, according to how the App works. You can turn them off at any time in iOS Settings.</td>
 </tr>
 </tbody></table>
-<p>We do not use App Tracking Transparency (ATT) tracking permission in this App.</p>
 <h2>5. Facial data</h2>
 <h3>5.1 What we collect</h3>
 <p>PolyBuzz: Lowlit does <strong>not</strong> collect biometric faceprints, face geometry templates, or facial recognition identifiers.</p>
@@ -456,7 +489,7 @@
 <h2>6. External generative model services</h2>
 <p>PolyBuzz: Lowlit’s Lighthouse companion provides in-app guidance related to shows and afterglow rituals (Tab <strong>Lighthouse</strong> → thread → Send). The App <strong>does not send</strong> your photos, voice notes, profile image, or free-text prompts to an external generative model service for generation or analysis.</p>
 <h2>7. Purchases (Flares)</h2>
-<p>Flares are an in-app consumable currency sold through Apple’s StoreKit / In-App Purchase on <strong>Get Flares</strong>. Payment is processed by Apple. We do not receive or store your full payment card number. Purchase confirmation is used to credit Flares to your balance. Spend paths: Boost (Show Detail → Boost), Stamp (After Show → Stamp), extra photo slots (After Show photo add). There is no Restore Purchases control; unspent Flares are voided if you use Delete All Data.</p>
+<p>Flares are an in-app consumable currency sold through Apple’s StoreKit / In-App Purchase on <strong>Get Flares</strong>. Payment is processed by Apple. We do not receive or store your full payment card number. Purchase confirmation is used to credit Flares to your balance. Spend paths: Boost (Show Detail → Boost), Stamp (After Show → Stamp), Trail pin (My Trail / Afterglow detail → Pin), Neon packs (Neon Chrome → unlock Marquee Flicker / Afterglow Drift), extra photo slots (After Show photo add). There is no Restore Purchases control; unspent Flares are voided if you use Delete All Data.</p>
 <h2>8. User-generated content and safety tools</h2>
 <p>PolyBuzz: Lowlit includes community-style content (trail afterglows, tips, claims, posts, and similar). Pack B controls:</p>
 <ul>
@@ -479,7 +512,7 @@
 <tbody><tr>
 <td><strong>End Session</strong></td>
 <td>Settings → End Session</td>
-<td>Returns to Entry; content remains for when you Continue with Apple again.</td>
+<td>Returns to Entry; content remains for when you Sign In, Create Account, or Continue as Guest again.</td>
 </tr>
 <tr>
 <td><strong>Delete All Data</strong></td>
